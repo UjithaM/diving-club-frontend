@@ -4,41 +4,13 @@
 
 The site has an exceptionally strong technical foundation — all pages export typed `Metadata`, every page has JSON-LD structured data, a dynamic `sitemap.ts` and `robots.ts` exist, semantic HTML with breadcrumbs and internal linking is in place, and 12 blog posts are now live. The gap is in **content authority**, **off-page trust signals**, and **social proof**.
 
-**Core thesis**: Ranking #1 in Trincomalee diving is achievable within 6 months for long-tail terms. Beating International Diving School for head terms requires 12 months of consistent content and citation building. The fastest wins are in HMS Hermes wreck queries, AI-search citations, and blue whale watching content — none of which competitors are investing in.
+**Core thesis**: Ranking #1 in Trincomalee diving is achievable within 6 months for long-tail terms. Beating International Diving School for head terms requires 12 months of consistent content and citation building. The biggest searches are for places to visit in Trincomalee, Pigeon Island, whale watching, and scuba diving in Sri Lanka. We do not run HMS Hermes trips: she lies off Batticaloa.
 
 ---
 
 ## Keyword Architecture
 
-### Tier 1 — Primary Commercial (Revenue-Direct)
-
-| Keyword | Est. Monthly Volume | Target Page |
-|---------|-------------------|-------------|
-| scuba diving trincomalee | 1,200 | `/scuba-diving-in-trincomalee` |
-| PADI courses trincomalee | 480 | `/courses` |
-| open water diver course trincomalee | 320 | `/courses/open-water-diver` |
-| dive sites trincomalee | 390 | `/dive-sites` |
-| try diving trincomalee | 210 | `/activities/try-diving` |
-| whale watching trincomalee | 810 | `/activities/whale-watching` |
-
-### Tier 2 — Destination Keywords
-
-| Keyword | Target Page | Current Gap |
-|---------|-------------|-------------|
-| hms hermes wreck dive | `/dive-sites/hms-hermes-wreck` + `/blog/hms-hermes-wreck-complete-guide` | Blog live — needs backlinks |
-| pigeon island diving | `/dive-sites/pigeon-island` + `/blog/pigeon-island-snorkeling-diving-guide` | Blog live |
-| blue whale watching sri lanka | `/blog/blue-whale-watching-trincomalee-guide` | Blog live |
-| best time to dive trincomalee | `/blog/best-time-to-dive-trincomalee` | Blog live |
-| snorkeling trincomalee | `/activities/snorkeling` | Exists, needs depth |
-
-### Tier 3 — Long-Tail (Fastest-Ranking)
-
-- "is scuba diving scary for beginners" → `/blog/is-scuba-diving-scary-beginners-guide`
-- "hms hermes wreck depth" → `/dive-sites/hms-hermes-wreck`
-- "best wreck dives sri lanka" → `/blog/best-dive-sites-sri-lanka-complete-guide`
-- "PADI open water cost sri lanka" → `/courses/open-water-diver` + `/blog/padi-open-water-course-what-to-expect`
-- "divemaster course sri lanka" → `/blog/divemaster-career-guide-sri-lanka`
-- "trincomalee travel guide" → `/blog/trincomalee-travel-guide-diving-holiday`
+The keyword for each page, with search volumes from Google Keyword Planner (26 December 2026), is in [docs/keyword-map.csv](docs/keyword-map.csv). One primary keyword per page, never used twice. The volumes that used to be listed here had no source and were wrong.
 
 ---
 
@@ -80,11 +52,11 @@ The site has an exceptionally strong technical foundation — all pages export t
 
 None of the five competitors are optimizing for AI citations. This is the fastest differentiation path.
 
-**Factual density rule**: Every page that should be AI-cited contains specific numbers (depths, dates, temperatures, costs). "HMS Hermes lies at 27–52m, sunk April 9 1942" gets cited. "Amazing dive site" does not. All 12 blog posts were written to this standard.
+**Factual density rule**: Every page that should be AI-cited contains specific numbers (depths, dates, temperatures, costs). "Klathipa Deep runs from 28 to 40 m" gets cited. "Amazing dive site" does not. All 12 blog posts were written to this standard.
 
 **Featured snippet formatting**: All informational content uses 40–60 word direct-answer paragraphs beginning with the question rephrased. This is the exact format Google extracts for AI Overviews.
 
-**Wikipedia**: The HMS Hermes Wikipedia article exists. Add a "Diving" section with verifiable naval history sources. The dive guide becomes a supplementary reference. This is the single highest-leverage AI citation action.
+**Wikipedia**: The HMS Hermes Wikipedia article exists. Add a "Diving" section with verifiable naval history sources. This is the single highest-leverage AI citation action.
 
 **Speakable schema**: Add to homepage, `/scuba-diving-in-trincomalee`, and `best-time-to-dive-trincomalee` post.
 

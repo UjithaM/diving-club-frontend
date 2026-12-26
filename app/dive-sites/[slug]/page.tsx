@@ -9,7 +9,7 @@ import GoogleReviewsSection from "@/components/ui/GoogleReviewsSection";
 import DetailHero, { type Tone } from "@/components/ui/DetailHero";
 import TickDot from "@/components/ui/TickDot";
 import RelatedGrid from "@/components/ui/RelatedGrid";
-import { diveSiteFaqs } from "@/lib/data/dive-site-faqs";
+import { seoFor } from "@/lib/seo";
 import type { TouristAttraction, FAQPage, WithContext } from "schema-dts";
 import { safeJsonLd } from "@/lib/jsonld";
 
@@ -18,22 +18,6 @@ export async function generateStaticParams() {
   const sites = await getDiveSites();
   return sites.map((s) => ({ slug: s.slug }));
 }
-
-const diveSiteTitles: Record<string, string> = {
-  "hms-hermes-wreck": "HMS Hermes Wreck Dive Trincomalee | WWII Shipwreck | Diving Club",
-  "pigeon-island": "Pigeon Island Scuba Diving, Trincomalee | Reef Sharks | Diving Club",
-  "swami-rock": "Swami Rock Dive Site Trincomalee | Hindu Statues at Depth | Diving Club",
-};
-
-const diveSiteDescriptions: Record<string, string> = {
-  "hms-hermes-wreck": "Dive the HMS Hermes — a WWII Royal Navy aircraft carrier resting upside-down at 45–53m off Trincomalee. One of the world's largest diveable wrecks.",
-};
-
-const diveSiteH1s: Record<string, string> = {
-  "hms-hermes-wreck": "HMS Hermes Wreck Dive — Trincomalee",
-  "pigeon-island": "Pigeon Island Diving — Trincomalee",
-  "swami-rock": "Swami Rock Dive Site — Trincomalee",
-};
 
 export async function generateMetadata({
   params,
@@ -44,11 +28,10 @@ export async function generateMetadata({
   const site = await getDiveSiteBySlug(slug);
   if (!site) return {};
 
-  const title = diveSiteTitles[slug] ?? `${site.name} Dive Site | Trincomalee, Sri Lanka | Diving Club`;
-  const description = diveSiteDescriptions[slug] ?? site.description.slice(0, 155).trimEnd();
+  const { title, description } = seoFor("diveSites", site);
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `https://divingclub.lk/dive-sites/${site.slug}` },
     openGraph: {
@@ -96,7 +79,7 @@ export default async function DiveSiteDetailPage({
   if (!site) notFound();
 
   const meta = difficultyMeta[site.difficulty] ?? defaultDifficultyMeta;
-  const pageFaqs = diveSiteFaqs[site.slug] ?? [];
+  const { h1, faqs: pageFaqs } = seoFor("diveSites", site);
 
   // Related dive sites (up to 3, exclude self)
   const allDiveSites = await getDiveSites();
@@ -171,7 +154,7 @@ export default async function DiveSiteDetailPage({
       <DetailHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Dive Sites", href: "/dive-sites" }, { label: site.name }]}
         badge={{ label: site.difficulty, tone: meta.accent }}
-        title={diveSiteH1s[site.slug] ?? `${site.name} — Trincomalee`}
+        title={h1}
         chips={[site.depth, `${site.boatTime} by boat`, site.season]}
         image={{ src: site.image, alt: `${site.name} dive site in Trincomalee, Sri Lanka` }}
       />

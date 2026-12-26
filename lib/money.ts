@@ -14,3 +14,8 @@ export function currencySymbol(code = "USD"): string {
 export function money(amount: number, code = "USD"): string {
   return `${currencySymbol(code)}${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
 }
+
+/** " from €350", or "" when the item didn't load — never a hardcoded price. */
+export function fromPrice(item?: { price: number; currency: string } | null): string {
+  return item ? ` from ${money(item.price, item.currency)}` : "";
+}

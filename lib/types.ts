@@ -20,7 +20,14 @@ export interface Deposit {
   currency?: string;
 }
 
-export interface Course {
+/** Set in the admin; empty until someone fills them in. Read them through seoFor() in lib/seo.ts. */
+export interface SeoFields {
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  faqs?: PageFaq[] | null;
+}
+
+export interface Course extends SeoFields {
   slug: string;
   name: string;
   level: "beginner" | "advanced" | "specialty" | "professional";
@@ -43,7 +50,7 @@ export interface Course {
   deposit?: Deposit;
 }
 
-export interface Experience {
+export interface Experience extends SeoFields {
   slug: string;
   name: string;
   type: string;
@@ -95,7 +102,7 @@ export interface TravelPackage {
   items: { type: "course" | "activity"; name: string; slug: string; quantity: number; price: number }[];
 }
 
-export interface DiveSite {
+export interface DiveSite extends SeoFields {
   slug: string;
   name: string;
   depth: string;

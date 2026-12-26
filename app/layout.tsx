@@ -91,7 +91,7 @@ const localBusinessJsonLd: WithContext<LocalBusiness> = {
   currenciesAccepted: "EUR",
   paymentAccepted: "Cash, Credit Card",
   areaServed: ["Trincomalee", "Nilaveli", "Uppuveli"],
-  knowsAbout: ["Scuba Diving", "PADI Certification", "Wreck Diving", "Underwater Photography", "Marine Conservation"],
+  knowsAbout: ["Scuba Diving", "PADI Certification", "Night Diving", "Whale Watching", "Marine Conservation"],
   // No aggregateRating. Google rules it ineligible when the business controls the
   // reviews, and marked-up ratings must be visible on the page carrying them — the
   // old 5.0/50 was backed by neither. Re-add from lib/api/reviews.ts only once real

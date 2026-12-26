@@ -3,25 +3,30 @@ import { getCourses } from "@/lib/api/courses";
 import CourseGrid from "@/components/courses/CourseGrid";
 import type { ItemList, WithContext } from "schema-dts";
 import { safeJsonLd } from "@/lib/jsonld";
+import { fromPrice, money } from "@/lib/money";
 import PageHero from "@/components/ui/PageHero";
 import CtaBand, { BandLink, WhatsAppButton } from "@/components/ui/CtaBand";
 import Waterline from "@/components/illustrations/Waterline";
 
-export const metadata: Metadata = {
-  title: "PADI Courses Trincomalee, Sri Lanka | Diving Club",
-  description:
-    "Nine PADI-certified scuba courses in Trincomalee, Sri Lanka. From Discover Scuba to Divemaster. All levels welcome. Small groups, all equipment included. From $75.",
-  alternates: { canonical: "https://divingclub.lk/courses" },
-  openGraph: {
-    title: "PADI Courses Trincomalee, Sri Lanka | Diving Club",
-    description:
-      "Nine PADI courses: Discover Scuba, Open Water, Advanced, Rescue Diver, Divemaster and more. Small groups, local guides, all gear included.",
-    url: "https://divingclub.lk/courses",
-  },
-};
+const ENTRY_COURSE = "discover-scuba-diving";
+
+export async function generateMetadata(): Promise<Metadata> {
+  // Same call as the page — Next's Data Cache dedupes it to one request.
+  const courses = await getCourses().catch(() => []);
+  const price = fromPrice(courses.find((c) => c.slug === ENTRY_COURSE));
+  const title = "PADI Courses in Trincomalee, Sri Lanka";
+  const description = `PADI courses in Trincomalee, Sri Lanka, from a first try dive${price} to Open Water, Advanced, Rescue and Divemaster. Small groups, all equipment included.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: "https://divingclub.lk/courses" },
+    openGraph: { title, description, url: "https://divingclub.lk/courses" },
+  };
+}
 
 export default async function CoursesPage() {
   const courses = await getCourses();
+  const entry = courses.find((c) => c.slug === ENTRY_COURSE);
 
   const itemListJsonLd: WithContext<ItemList> = {
     "@context": "https://schema.org",
@@ -69,9 +74,9 @@ export default async function CoursesPage() {
           </>
         }
         stats={[
-          { value: "9", label: "PADI Courses" },
+          { value: String(courses.length), label: "Courses" },
           { value: "All levels", label: "Beginner to Pro" },
-          { value: "From $75", label: "Starting price" },
+          ...(entry ? [{ value: `From ${money(entry.price, entry.currency)}`, label: "First try dive" }] : []),
           { value: "186", label: "Countries cert. valid" },
         ]}
       />

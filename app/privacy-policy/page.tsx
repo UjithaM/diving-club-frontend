@@ -3,7 +3,7 @@ import Link from "next/link";
 import LegalDoc from "@/components/legal/LegalDoc";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Diving Club Trincomalee, Sri Lanka",
+  title: "Privacy Policy",
   description:
     "What Diving Club does with your details when you book a dive in Trincomalee: what we collect, why we need it, who sees it, and how to have it deleted.",
   alternates: { canonical: "https://divingclub.lk/privacy-policy" },

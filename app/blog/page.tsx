@@ -11,7 +11,7 @@ import { Turtle } from "@/components/illustrations/Sea";
 import { safeJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Diving Blog: Tips, Stories & Guides from Trincomalee",
+  title: "Diving Blog: Tips & Guides from Trincomalee",
   description:
     "Honest diving guides, species spotlights, gear reviews, and stories from the water, written by the team at Diving Club, Sandy Cove, Trincomalee.",
   alternates: { canonical: "https://divingclub.lk/blog" },
@@ -156,7 +156,7 @@ export default function BlogIndexPage() {
         title="Ready to see it in person?"
         body={<p>Sandy Cove, Trincomalee. Open May to October.</p>}
       >
-        <Button href="/activities/try-diving" size="lg">Try diving →</Button>
+        <Button href="/courses/discover-scuba-diving" size="lg">Try diving →</Button>
         <BandLink href="/courses">View PADI courses</BandLink>
       </CtaBand>
     </>

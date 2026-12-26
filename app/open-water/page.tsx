@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import AdLandingPage from "@/components/ads/AdLandingPage";
 import { getCourseBySlug } from "@/lib/api/courses";
-import { money } from "@/lib/money";
+import { fromPrice } from "@/lib/money";
 
 /**
  * Open Water gets its own page because it is the course people actually enquire about
  * and the highest-value thing the ads sell. /padi keeps the whole course list.
  */
 const COURSE_SLUG = "open-water-diver";
-
-/** " from $350", or "" if the API is down — never a hardcoded price. */
-const fromPrice = (course?: { price: number; currency: string }) => (course ? ` from ${money(course.price, course.currency)}` : "");
 
 export async function generateMetadata(): Promise<Metadata> {
   const course = await getCourseBySlug(COURSE_SLUG);
@@ -41,7 +38,7 @@ export default async function OpenWaterPage() {
       // word for word — this page exists for exactly those searches. The price moved out of
       // the heading and into its own hero line.
       heading="PADI Open Water course in Trincomalee"
-      subheading="Two days to the most recognised diving certification in the world. Learn in 28°C water on reefs with turtles and WWII wrecks, then dive anywhere on earth to 18 metres, for life."
+      subheading="Two days to the most recognised diving certification in the world. Learn in 28°C water on reefs with turtles, then dive anywhere on earth to 18 metres, for life."
       // The swim requirement is the single biggest thing that stops an Open Water booking, so
       // it leads. All three were FAQs before, sitting at the bottom of the page.
       objections={[
@@ -78,7 +75,7 @@ export default async function OpenWaterPage() {
         {
           question: "How long does the Open Water course take?",
           answer:
-            "Two days here in Trincomalee, and we can stretch it over three if you'd rather go slower. Doing the PADI eLearning theory before you arrive frees up more water time once you're here. If you're really short on days, the PADI Scuba Diver course is a genuine option and it upgrades to full Open Water later.",
+            "Two days here in Trincomalee, and we can stretch it over three if you'd rather go slower. Doing the PADI eLearning theory before you arrive frees up more water time once you're here.",
         },
         {
           question: "How small are the classes?",

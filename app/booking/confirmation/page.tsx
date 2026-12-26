@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import BookingConfirmationClient from "@/components/booking/BookingConfirmationClient";
 
 export const metadata: Metadata = {
-  title: "Booking Confirmation | Diving Club Trincomalee",
+  title: "Booking Confirmation",
   description:
     "Your diving booking is confirmed. Check your payment status and booking details.",
   robots: { index: false, follow: false },

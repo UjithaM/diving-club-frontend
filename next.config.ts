@@ -24,6 +24,15 @@ const nextConfig: NextConfig = {
         destination: "https://divingclub.lk/:path*",
         permanent: true,
       },
+      // Pages that were dropped from the admin but are still linked and indexed.
+      // /dive-sites/pigeon-island is deliberately absent: that page is coming back.
+      ...[
+        ["/activities/try-diving", "/courses/discover-scuba-diving"],
+        ["/courses/scuba-diver", "/courses/discover-scuba-diving"],
+        ["/courses/underwater-photography", "/courses"],
+        ["/dive-sites/hms-hermes-wreck", "/blog/hms-hermes-wreck-complete-guide"],
+        ["/dive-sites/ss-british-sergeant-wreck", "/dive-sites"],
+      ].map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
 };

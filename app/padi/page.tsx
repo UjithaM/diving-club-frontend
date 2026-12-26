@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
 import AdLandingPage from "@/components/ads/AdLandingPage";
 import { getCourses } from "@/lib/api/courses";
-import { money } from "@/lib/money";
+import { fromPrice } from "@/lib/money";
 
 /** Open Water is what the ads sell, so its price is the one that has to match the ad. */
 const HEADLINE_COURSE = "open-water-diver";
 
-/** " from $395", or "" if the API is down — never a hardcoded price. */
-const fromPrice = (courses: { slug: string; price: number; currency: string }[]) => {
-  const course = courses.find((c) => c.slug === HEADLINE_COURSE);
-  return course ? ` from ${money(course.price, course.currency)}` : "";
-};
-
 export async function generateMetadata(): Promise<Metadata> {
   // Same call as the page — Next's Data Cache dedupes it to one request.
   const courses = await getCourses().catch(() => []);
+  const price = fromPrice(courses.find((c) => c.slug === HEADLINE_COURSE));
   return {
     // No "| Diving Club" — the root layout's title.template already appends it.
-    title: `PADI Courses in Trincomalee${fromPrice(courses)}`,
-    description: `Get PADI certified in Trincomalee, Sri Lanka${fromPrice(courses)}. Open Water, Advanced, and specialty courses with small classes and warm, clear water. Message us on WhatsApp.`,
+    title: `PADI Courses in Trincomalee${price}`,
+    description: `Get PADI certified in Trincomalee, Sri Lanka${price}. Open Water, Advanced, and specialty courses with small classes and warm, clear water. Message us on WhatsApp.`,
     robots: { index: false, follow: false },
   };
 }
@@ -39,7 +34,7 @@ export default async function PadiPage() {
       // price the ads quote.
       summaryItem={courses.find((c) => c.slug === HEADLINE_COURSE)}
       heading="Get PADI certified in Trincomalee"
-      subheading="Open Water in two days, in 28°C water, on reefs with turtles and WWII wrecks. Your card is recognised at every dive centre in the world, for life."
+      subheading="Open Water in two days, in 28°C water, on reefs with turtles. Your card is recognised at every dive centre in the world, for life."
       objections={[
         {
           title: "Do I need to be able to swim?",
@@ -51,7 +46,7 @@ export default async function PadiPage() {
         },
         {
           title: "I don't know which course I need",
-          body: "Pick \"not sure yet\" in the form, or just message us. Never dived at all? The try dive is the place to start. Want the certification that works everywhere, for life? That's Open Water. Already certified and after the deeper wrecks? Advanced.",
+          body: "Pick \"not sure yet\" in the form, or just message us. Never dived at all? The try dive is the place to start. Want the certification that works everywhere, for life? That's Open Water. Already certified and want to go deeper? Advanced.",
         },
       ]}
       steps={[
@@ -73,7 +68,7 @@ export default async function PadiPage() {
         {
           question: "How long does the Open Water course take?",
           answer:
-            "Two days, though we can sometimes stretch it over three if you'd rather go slower. There's theory you can knock out online before you arrive, which frees up more water time once you're here. If you're short on days, the PADI Scuba Diver course is a real option and it upgrades to Open Water later.",
+            "Two days, though we can sometimes stretch it over three if you'd rather go slower. There's theory you can knock out online before you arrive, which frees up more water time once you're here.",
         },
         {
           question: "How small are the classes?",

@@ -7,7 +7,7 @@ import type { ContactPage as SchemaContactPage, WithContext } from "schema-dts";
 import { safeJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Contact Diving Club | Trincomalee, Sri Lanka",
+  title: { absolute: "Contact Diving Club | Trincomalee, Sri Lanka" },
   description:
     "Get in touch with Diving Club in Trincomalee. Call, WhatsApp, or send a message to book a dive, ask about courses, or plan your visit.",
   alternates: { canonical: "https://divingclub.lk/contact" },

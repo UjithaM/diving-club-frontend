@@ -20,7 +20,7 @@ const label = (c: string) => categoryLabels[c] ?? c;
 const slug = (c: string) => `faq-${c.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
 export const metadata: Metadata = {
-  title: "Scuba Diving FAQ | Trincomalee | Diving Club",
+  title: "Scuba Diving in Trincomalee: FAQ",
   description:
     "Honest answers to the questions we get asked most: diving basics, Trincomalee seasons, marine life, booking, safety, and eco practices. No fluff.",
   alternates: { canonical: "https://divingclub.lk/faq" },

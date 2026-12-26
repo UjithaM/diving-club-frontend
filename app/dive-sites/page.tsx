@@ -10,12 +10,12 @@ import CtaBand, { BandLink, WhatsAppButton } from "@/components/ui/CtaBand";
 export const metadata: Metadata = {
   title: "Dive Sites in Trincomalee, Sri Lanka",
   description:
-    "Explore 12 world-class dive sites in Trincomalee: from Swami Rock's Hindu statues and hawksbill turtles to the HMS Hermes aircraft carrier wreck. Reefs, walls, and WWII wrecks.",
+    "Dive sites in Trincomalee, Sri Lanka: Swami Rock's Hindu statues and turtles, shallow Coral Garden, and the deep wall at Klathipa. Depths, seasons and levels.",
   alternates: { canonical: "https://divingclub.lk/dive-sites" },
   openGraph: {
-    title: "Dive Sites in Trincomalee: Reefs, Wrecks & Marine Life",
+    title: "Dive Sites in Trincomalee: Reefs, Walls & Marine Life",
     description:
-      "12 dive sites around Trincomalee Bay: Swami Rock, Pigeon Island, HMS Hermes wreck, SS British Sergeant, Coral Garden, and more. All levels, May–October season.",
+      "Dive sites around Trincomalee Bay for every level, from shallow Coral Garden to the deep wall at Klathipa. May to October season.",
     url: "https://divingclub.lk/dive-sites",
   },
 };
@@ -56,10 +56,10 @@ export default async function DiveSitesPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Dive Sites" }]}
         notes="Trincomalee · East Coast Sri Lanka"
         title={<>Dive Sites in Trincomalee</>}
-        lead={<>WWII wrecks. Coral gardens. Reef walls with Hindu deity statues at depth. Blacktip sharks at a national park. Trincomalee has genuinely extraordinary diving. Here&apos;s what&apos;s waiting.</>}
+        lead={<>Coral gardens. Reef walls with Hindu deity statues at depth. Old naval anchors and cannons grown into the reef. Here&apos;s what&apos;s waiting in Trincomalee, site by site.</>}
         stats={[
-          { value: "12", label: "Dive Sites" },
-          { value: "5–53 m", label: "Depth Range" },
+          { value: String(sites.length), label: "Dive Sites" },
+          { value: "5–40 m", label: "Depth Range" },
           { value: "May–Oct", label: "Best Season" },
           { value: "10–25 m", label: "Avg. Visibility" },
         ]}
@@ -72,7 +72,7 @@ export default async function DiveSitesPage() {
       <CtaBand
         notes="Not sure where to start?"
         title={<>We&apos;ll pick the right site for you</>}
-        body={<p>Tell us your certification level and what kind of diving you&apos;re after (wrecks, coral, big fish, photography) and we&apos;ll build the day around it.</p>}
+        body={<p>Tell us your certification level and what kind of diving you&apos;re after (coral, walls, big fish, photography) and we&apos;ll build the day around it.</p>}
       >
         <WhatsAppButton>0743 945 010</WhatsAppButton>
         <BandLink href="/courses">Browse PADI courses →</BandLink>

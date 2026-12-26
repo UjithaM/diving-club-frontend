@@ -1,0 +1,253 @@
+{
+  "courses": {
+    "discover-scuba-diving": {
+      "h1": "Discover Scuba Diving in Trincomalee",
+      "metaTitle": "Discover Scuba Diving in Trincomalee: No Experience Needed",
+      "metaDescription": "Try scuba diving in Trincomalee with an instructor beside you the whole way. One easy reef dive to 12 m, all gear and boat included.",
+      "faqs": [
+        { "question": "Do I need any experience before trying Discover Scuba?", "answer": "None at all. You don't need a certification, just to be comfortable in the water. We start with a short briefing and some easy practice, then head out on the boat. The whole thing takes about two hours." },
+        { "question": "How deep do we go?", "answer": "Twelve metres at the very most, and usually shallower on a first dive. That's where the reef gets busy anyway: coral, fish, and now and then a turtle. You won't feel like you're missing anything." },
+        { "question": "Can kids do the Discover Scuba experience?", "answer": "Yes, from age 10. We slow the briefing down for younger divers. If your child is under 10, a snorkeling tour is a lovely first look at the reef." },
+        { "question": "Does this count toward an Open Water course?", "answer": "It can. If you surface wanting more, your Discover Scuba dive may count as one of the training dives on the PADI Open Water Diver course. Have a word with your instructor straight after the dive." },
+        { "question": "What if I don't like it once I'm in the water?", "answer": "Signal to your instructor and up you come together. No drama. Most people settle within the first few minutes, and nobody minds if you don't." }
+      ]
+    },
+    "open-water-diver": {
+      "h1": "PADI Open Water Diver Course in Trincomalee",
+      "metaTitle": "PADI Open Water Course in Trincomalee | Diving Club",
+      "metaDescription": "Get your PADI Open Water certification in Trincomalee, Sri Lanka. Real reef dives, small groups, all gear and eLearning included.",
+      "faqs": [
+        { "question": "How long does the Open Water course take?", "answer": "Two days here in Trincomalee if you finish the PADI eLearning before you arrive. If you'd rather take the skills slowly, plan a third day. Nobody gets rushed through." },
+        { "question": "Do I need to do eLearning before I arrive?", "answer": "It's the best way to do it. You turn up knowing the theory and we go straight to the pool and the sea. If you'd rather study here, tell us when you book so we can plan the extra time." },
+        { "question": "What happens if I can't finish the course?", "answer": "Life happens. We'll write up the training you've done, and you can finish the rest on a return trip or with another PADI dive centre. The course is built in stages, so your completed work isn't lost." },
+        { "question": "How many people are in each class?", "answer": "Maximum two students per instructor. Small groups mean you get actual attention, not just a briefing and a wave." },
+        { "question": "Is the Open Water certification recognised worldwide?", "answer": "Yes. PADI Open Water is accepted by dive operators pretty much everywhere people dive, from the Maldives to the Red Sea. It doesn't expire either, though a refresher is smart after a long break." }
+      ]
+    },
+    "advanced-open-water": {
+      "h1": "PADI Advanced Open Water Course in Trincomalee",
+      "metaTitle": "PADI Advanced Open Water, Trincomalee | Diving Club",
+      "metaDescription": "Take your PADI Advanced Open Water course in Trincomalee. Five adventure dives over two days, including a deep dive to 30 m.",
+      "faqs": [
+        { "question": "How soon after my Open Water can I do Advanced?", "answer": "Straight away, if you want to. There's no minimum number of logged dives. We do suggest a fun dive or two in between, so the basics feel natural before you add new skills." },
+        { "question": "Can I choose my adventure dives?", "answer": "Yes. The course is five dives. Deep and navigation are mandatory, and you pick the other three. Night diving and buoyancy are popular here. We'll run through the options when you book." },
+        { "question": "What depth does Advanced go to?", "answer": "The deep adventure dive goes to 30 m. Some divers feel nitrogen narcosis for the first time there, a slightly heady, floaty feeling. Learning to spot it and handle it is part of the dive." },
+        { "question": "Where do the training dives happen?", "answer": "Klathipa Deep is our go-to for the deep dive when conditions suit. Coral Garden works well for navigation, because it's calm and the natural reference points are easy to follow." }
+      ]
+    },
+    "rescue-diver": {
+      "h1": "PADI Rescue Diver Course in Trincomalee",
+      "metaTitle": "PADI Rescue Diver Course in Trincomalee | Diving Club",
+      "metaDescription": "The PADI Rescue Diver course in Trincomalee: three days of hands-on scenarios in the pool and the sea that make you a calmer, safer diver.",
+      "faqs": [
+        { "question": "Why do so many divers love the Rescue course?", "answer": "Most people who finish it say the same thing: it changes how you see diving. You go from thinking about your own dive to looking out for the whole group. The scenarios are challenging, and also good fun in a problem-solving way." },
+        { "question": "Do I need EFR before starting Rescue Diver?", "answer": "You need first aid and CPR training from the last 24 months. If yours has lapsed, or you've never done it, we teach Emergency First Response here and you can do both on one trip." },
+        { "question": "What's the hardest part of the Rescue Diver course?", "answer": "Honestly, bringing an unresponsive diver to the surface. It's tiring and takes concentration. Your instructor goes through it step by step before you try the whole thing." }
+      ]
+    },
+    "emergency-first-response": {
+      "h1": "Emergency First Response Course in Trincomalee",
+      "metaTitle": "First Aid & CPR Course (EFR), Trincomalee | Diving Club",
+      "metaDescription": "Learn CPR, first aid and how to use an AED in one day in Trincomalee. No medical background needed, and it counts toward PADI Rescue Diver.",
+      "faqs": [
+        { "question": "Do I need any medical training to take EFR?", "answer": "None at all. The course is made for people with no first aid background. By the end of the day you'll have practised CPR, basic wound care, using an AED, and looking after someone until help arrives." },
+        { "question": "Is EFR only for divers?", "answer": "No. The skills work anywhere: at home, on the road, at a cricket match. Divers usually take it because the PADI Rescue Diver course asks for it." }
+      ]
+    },
+    "deep-diving": {
+      "h1": "Deep Diving Specialty Course in Trincomalee",
+      "metaTitle": "PADI Deep Diver Specialty, Trincomalee | Diving Club",
+      "metaDescription": "Train to dive to 40 m with the PADI Deep Diver specialty in Trincomalee. Four training dives over two days on Sri Lanka's east coast.",
+      "faqs": [
+        { "question": "Why take the Deep specialty when Advanced already goes to 30 m?", "answer": "Advanced gives you one deep dive with an instructor. This course gives you four, and teaches you to plan dives down to 40 m: how much gas you need, how narcosis feels, and what to do if something goes wrong." },
+        { "question": "Where do we do the deep dives?", "answer": "Mostly at Klathipa Deep, a rocky seamount that drops from 28 m to 40 m. It's best from June to September, and there can be current, so we choose the day carefully." }
+      ]
+    },
+    "divemaster": {
+      "h1": "PADI Divemaster Course in Trincomalee, Sri Lanka",
+      "metaTitle": "PADI Divemaster Course in Sri Lanka | Diving Club",
+      "metaDescription": "Train as a PADI Divemaster in Trincomalee, Sri Lanka. A hands-on internship of about four weeks, guiding real dives with our team.",
+      "faqs": [
+        { "question": "How long does the Divemaster programme take?", "answer": "Plan on about four weeks. It can take longer if you arrive with fewer logged dives or want more time helping on courses. You finish when you're ready, not when a slot on the calendar runs out." },
+        { "question": "How many dives do I need before I start?", "answer": "At least 40 logged dives to begin, and 60 by the time you finish. You'll also need PADI Rescue Diver and current first aid and CPR training." },
+        { "question": "What can I do with a Divemaster certification?", "answer": "It's the first professional level in diving. You can guide certified divers and assist instructors at dive centres around the world. It's also the step before becoming an instructor." },
+        { "question": "Do you help with finding a job afterwards?", "answer": "We can't promise you a job, and we'd rather be honest about it. We'll happily talk you through how the industry works and where new divemasters usually start." }
+      ]
+    },
+    "wreck-diving": {
+      "h1": "PADI Wreck Diver Specialty in Trincomalee",
+      "metaTitle": "PADI Wreck Diver Specialty, Trincomalee | Diving Club",
+      "metaDescription": "Learn to plan and dive wrecks safely with the PADI Wreck Diver specialty in Trincomalee. Two days with an instructor, all gear included.",
+      "faqs": [
+        { "question": "Which wreck will we dive?", "answer": "It depends on the sea and on your experience, so ask us before you book and we'll tell you the plan for your dates. We don't run trips to HMS Hermes, which lies off Batticaloa and is a technical dive." },
+        { "question": "Can I go inside a wreck?", "answer": "Only where your instructor says it's suitable, and only a short way in with a torch and line. A lot of the course is learning when not to go in." }
+      ]
+    },
+    "night-diving": {
+      "h1": "PADI Night Diver Specialty in Trincomalee",
+      "metaTitle": "PADI Night Diver Specialty, Trincomalee | Diving Club",
+      "metaDescription": "Get comfortable diving after dark with the PADI Night Diver specialty in Trincomalee. Three night dives, with torch and backup light included.",
+      "faqs": [
+        { "question": "Is night diving scary?", "answer": "A bit, in a good way. After a few minutes your torch beam becomes your whole world and curiosity takes over. Some nights you can cover your torch, wave a hand, and see tiny sparks of bioluminescence." },
+        { "question": "Do the dive sites look different at night?", "answer": "Completely. Crabs, lobsters and octopus come out, parrotfish go to sleep, and colours really pop in torchlight. You'll swear it's a different reef." },
+        { "question": "I only want one night dive. Do I need the course?", "answer": "No. If you're certified with at least five logged dives, you can book a single guided night dive instead." }
+      ]
+    },
+    "nitrox-diving": {
+      "h1": "PADI Nitrox (Enriched Air) Course in Trincomalee",
+      "metaTitle": "PADI Nitrox Course in Trincomalee | Diving Club",
+      "metaDescription": "Get your PADI Enriched Air (nitrox) certification in Trincomalee in one day. Longer no-stop time on every dive you do afterwards.",
+      "faqs": [
+        { "question": "What's the main advantage of diving with nitrox?", "answer": "More time. Nitrox has less nitrogen than air, so your no-stop limits are longer at mid-range depths. You'll notice it most on a second dive. The trade-off is a shallower maximum depth: about 34 m on a 32% mix." },
+        { "question": "How long does the nitrox course take?", "answer": "One day. There's some theory, you learn to analyse your own tank, and then we do a dive with it." }
+      ]
+    },
+    "underwater-navigator": {
+      "h1": "PADI Underwater Navigator Course in Trincomalee",
+      "metaTitle": "PADI Underwater Navigator, Trincomalee | Diving Club",
+      "metaDescription": "Learn to find your way back to the boat with the PADI Underwater Navigator specialty in Trincomalee. Three training dives over two days.",
+      "faqs": [
+        { "question": "Why learn navigation when I have a dive guide?", "answer": "Because one day you won't have one. You'll learn to use a compass, read the reef, and judge distance. It also makes you a more relaxed diver, because you always know roughly where the boat is." }
+      ]
+    },
+    "peak-performance-buoyancy": {
+      "h1": "PADI Peak Performance Buoyancy in Trincomalee",
+      "metaTitle": "PADI Peak Performance Buoyancy Course in Trincomalee",
+      "metaDescription": "Use less air and hover without kicking. PADI Peak Performance Buoyancy in Trincomalee, with four coached dives over two days.",
+      "faqs": [
+        { "question": "I already have decent buoyancy. Is this course still worth it?", "answer": "Probably, yes. Most of us think our buoyancy is better than it is. We'll check your weights, tidy up your trim, and practise hovering until it feels lazy. Every dive after that is easier." }
+      ]
+    },
+    "coral-reef-conservation": {
+      "h1": "Coral Reef Conservation Course in Trincomalee",
+      "metaTitle": "PADI AWARE Coral Reef Conservation Course, Trincomalee",
+      "metaDescription": "Spend a day learning how coral reefs live and how to survey one, with two reef dives in Trincomalee. Open to certified divers from age 12.",
+      "faqs": [
+        { "question": "Is this course for conservation fans or for any diver?", "answer": "Any diver. You'll learn how a reef works, how to spot when it's in trouble, and how to dive around coral without hurting it. You'll use that on every reef dive you ever do." }
+      ]
+    },
+    "fun-dives": {
+      "h1": "Guided Fun Dives in Trincomalee",
+      "metaTitle": "Guided Fun Dives in Trincomalee | Diving Club",
+      "metaDescription": "Already certified? Join a guided reef dive in Trincomalee with a PADI professional. Gear, tanks and boat transfers are all included.",
+      "faqs": []
+    }
+  },
+  "activities": {
+    "snorkeling-tour": {
+      "h1": "Snorkeling in Trincomalee",
+      "metaTitle": "Snorkeling in Trincomalee: Guided Reef Tour | Diving Club",
+      "metaDescription": "Go snorkeling in Trincomalee with a local guide. Two hours by boat to shallow reefs with turtles and parrotfish. Gear included, ages 6 and up.",
+      "faqs": [
+        { "question": "Can non-swimmers join the snorkeling tour?", "answer": "Yes, with a life jacket on. We carry them on the boat and your guide stays close. Tell us when you book so we can pick the calmest spot." },
+        { "question": "What will we see snorkeling in Trincomalee?", "answer": "Parrotfish and other reef fish almost everywhere, and often a hawksbill turtle. Small reef sharks turn up too. They're shy and will swim off before you do. It's wild, so every trip is a bit different." },
+        { "question": "How long is the snorkeling tour?", "answer": "About two hours, including the boat ride. It fits nicely into a morning, with the rest of the day left for the beach." },
+        { "question": "Does the tour go to Pigeon Island?", "answer": "Pigeon Island is a national park with its own entry ticket, so please ask for it when you book. We'll tell you the park fee on the day and what your price includes." },
+        { "question": "When is the best time to go snorkeling here?", "answer": "May to October, when the sea on the east coast is calm and clear. Mornings are usually flattest." }
+      ]
+    },
+    "whale-watching": {
+      "h1": "Whale Watching in Trincomalee",
+      "metaTitle": "Whale Watching in Trincomalee: March to June | Diving Club",
+      "metaDescription": "Whale watching in Trincomalee from March to June. Two hours at sea looking for blue whales and spinner dolphins with a local spotter.",
+      "faqs": [
+        { "question": "When is the best time for whale watching in Trincomalee?", "answer": "March to June. That's when blue whales pass this side of Sri Lanka and when we run our trips. Tell us your dates and we'll let you know what's been seen lately." },
+        { "question": "Is a blue whale sighting guaranteed?", "answer": "No, and be careful of anyone who says it is. They're wild animals in a very big ocean. What you do get is a crew who know where to look, and dolphins are often about even on a quiet whale day." },
+        { "question": "How long is the whale watching trip?", "answer": "About two hours on the water. The boat has shaded seating, life jackets for everyone, binoculars and light refreshments." },
+        { "question": "Can children come whale watching?", "answer": "Yes, from age 4. Bring a hat, sunscreen and a light layer for the breeze." },
+        { "question": "Will I get seasick?", "answer": "We only go out when the sea is calm enough, and mornings are the gentlest. If you know you get seasick, take something for it before you board and eat a light breakfast." }
+      ]
+    },
+    "jet-ski": {
+      "h1": "Jet Ski in Trincomalee",
+      "metaTitle": "Jet Ski in Trincomalee: No Licence Needed | Diving Club",
+      "metaDescription": "Ride a jet ski along the Trincomalee coast from Sandy Cove. Full briefing, life jackets and a guide on a second ski. No licence needed.",
+      "faqs": [
+        { "question": "Do I need a licence to ride a jet ski?", "answer": "No. We show you the controls and the safety rules before you set off, and a guide rides with you on a second ski. If it's your first time, you'll get the hang of it in a few minutes." },
+        { "question": "Can two people ride together?", "answer": "Yes. One drives and one holds on. Drivers need to be 16 or over, and passengers can join from age 10." }
+      ]
+    },
+    "fun-dive": {
+      "h1": "Fun Diving in Trincomalee",
+      "metaTitle": "Fun Diving in Trincomalee for Certified Divers | Diving Club",
+      "metaDescription": "Certified already? Book a guided fun dive in Trincomalee. One boat dive or several, a new site each time, with all gear included.",
+      "faqs": [
+        { "question": "Which dive sites will we go to?", "answer": "It depends on the sea and on your group. Swami Rock, Navy Museum, Coral Garden and North Reef are all regulars. Tell us what you'd love to see and we'll plan around it." },
+        { "question": "What certification do I need?", "answer": "PADI Open Water Diver or the equivalent from another agency. Bring your card or have it on your phone. For Klathipa Deep you'll need Advanced Open Water, because it starts at 28 m." },
+        { "question": "Can I book more than one dive?", "answer": "Yes. Pick how many you want when you book. Each dive goes to a different site." },
+        { "question": "I haven't dived for a while. Is that a problem?", "answer": "Not at all, just tell us. We'll go over the basics with you first and choose an easy, shallow site like Coral Garden." },
+        { "question": "When is the diving season in Trincomalee?", "answer": "May to October. The sea is calm on the east coast and visibility is usually somewhere between 10 and 20 m." }
+      ]
+    },
+    "night-dive": {
+      "h1": "Night Diving in Trincomalee",
+      "metaTitle": "Night Diving in Trincomalee, Sri Lanka | Diving Club",
+      "metaDescription": "Night diving in Trincomalee with a local guide. See octopus hunt and coral feed by torchlight. Torches, gear and boat all included.",
+      "faqs": [
+        { "question": "Do I need experience for a night dive?", "answer": "You need an Open Water certification and at least five logged dives, and to be 12 or older. You don't need the Night Diver specialty for a single guided dive." },
+        { "question": "What will we see at night?", "answer": "Octopus out hunting, lionfish working the edge of your torch beam, sleeping parrotfish, and coral polyps open to feed. It's the same reef with a completely different cast." },
+        { "question": "Is it completely dark?", "answer": "We go in as the light is fading, so your eyes have time to adjust. Everyone carries a main torch and a backup, and your guide stays close." },
+        { "question": "What's the difference between this and the Night Diver course?", "answer": "This is one guided dive for fun. The PADI Night Diver specialty is three training dives over two days, and you get a certification at the end." }
+      ]
+    }
+  },
+  "diveSites": {
+    "pigeon-island": {
+      "h1": "Pigeon Island, Sri Lanka: Diving and Snorkeling",
+      "metaTitle": "Pigeon Island, Sri Lanka: Diving & Snorkeling Trips",
+      "metaDescription": "Visit Pigeon Island, Sri Lanka, by boat from Trincomalee. Shallow coral, blacktip reef sharks and turtles, for divers and snorkelers alike.",
+      "faqs": [
+        { "question": "Is there an entry fee for Pigeon Island National Park?", "answer": "Yes. Sri Lanka's Department of Wildlife Conservation charges for entry. The fee is higher for foreign visitors and it changes, so ask us for today's rate and whether it's included in your price." },
+        { "question": "Can we snorkel at Pigeon Island instead of diving?", "answer": "Yes. The shallow reef is one of the best places to snorkel near Trincomalee. Divers and snorkelers can often share a boat, so mixed groups are fine." },
+        { "question": "Are the reef sharks dangerous?", "answer": "They're blacktip reef sharks: small, shy, and not interested in people. Give them space and don't chase them. Most guests are sad when they swim off." },
+        { "question": "When is the best time to visit Pigeon Island?", "answer": "May to October, when the sea is calm. Go early in the day. The water is flatter, the light is better, and there are fewer boats." }
+      ]
+    },
+    "swami-rock": {
+      "h1": "Swami Rock Dive Site, Trincomalee",
+      "metaTitle": "Swami Rock Dive Site, Trincomalee: Temple Statues at Depth",
+      "metaDescription": "Dive Swami Rock, right below Koneswaram temple in Trincomalee. Coral-covered Hindu statues, turtles and an 8–22 m wall, 15 minutes by boat.",
+      "faqs": [
+        { "question": "Is Swami Rock suitable for beginner divers?", "answer": "Yes, if you're certified. The site runs from 8 m to 22 m and the current is usually light to moderate. We keep newer divers on the shallower part of the wall." },
+        { "question": "What's the story with the statues on the reef?", "answer": "They're Hindu deity statues, linked to Koneswaram temple on the cliff above. Exactly how and when each one got there is a bit murky, which adds to the atmosphere. They're half covered in coral now." },
+        { "question": "Will we see turtles at Swami Rock?", "answer": "Often, yes. Hawksbills like to rest in the cracks of the wall and feed on sponges. They're wild, so there are no promises." },
+        { "question": "Can I night dive at Swami Rock?", "answer": "When conditions allow. Ask about it when you book a night dive and we'll tell you which site suits the evening." }
+      ]
+    },
+    "coral-garden": {
+      "h1": "Coral Garden Dive Site, Trincomalee",
+      "metaTitle": "Coral Garden Dive Site, Trincomalee | Diving Club",
+      "metaDescription": "Coral Garden is our closest reef, eight minutes by boat from Sandy Cove, Trincomalee. Calm, 6–12 m deep and perfect for a first dive.",
+      "faqs": [
+        { "question": "Is Coral Garden used for training dives?", "answer": "Yes. Most Open Water students do their sea dives here, because it's shallow, sheltered and close. There's plenty of reef life to look at between skills." },
+        { "question": "Is the coral at Coral Garden actually healthy?", "answer": "The main coral heads are in good shape. You may see some bleaching in the shallowest parts, as you will on many reefs now. Please keep your fins up and don't touch." }
+      ]
+    },
+    "klathipa-deep": {
+      "h1": "Klathipa Deep Dive Site, Trincomalee",
+      "metaTitle": "Klathipa Deep Dive Site, Trincomalee | Diving Club",
+      "metaDescription": "Klathipa Deep is an advanced dive off Trincomalee: a rocky seamount dropping from 28 m to 40 m, with barracuda, wrasse and some current.",
+      "faqs": [
+        { "question": "What certification do I need for Klathipa Deep?", "answer": "PADI Advanced Open Water at least, because the site starts at 28 m. To go below 30 m you should have the Deep Diver specialty." },
+        { "question": "Is there a chance of seeing big fish at Klathipa?", "answer": "Yes. Barracuda schools and napoleon wrasse are the regulars, and reef sharks turn up in season. Anything bigger is a bonus." }
+      ]
+    },
+    "north-reef": {
+      "h1": "North Reef Dive Site, Trincomalee",
+      "metaTitle": "North Reef Dive Site, Trincomalee | Diving Club",
+      "metaDescription": "North Reef runs from 5 m to 22 m, so new and experienced divers can share a boat. Hard corals up top, sea fans below, 22 minutes away.",
+      "faqs": [
+        { "question": "What's the best part of North Reef for experienced divers?", "answer": "The sections below 15 m, where the sea fans are. We go there first and then work our way up to the shallow coral for a long, easy finish." }
+      ]
+    },
+    "navy-museum": {
+      "h1": "Navy Museum Dive Site, Trincomalee",
+      "metaTitle": "Navy Museum Dive Site, Trincomalee | Diving Club",
+      "metaDescription": "Swim past old anchors, cannons and propellers grown over with coral. The Navy Museum dive in Trincomalee is 12–18 m deep and usually calm.",
+      "faqs": [
+        { "question": "What can we see at the Navy Museum?", "answer": "Old anchors, chains, cannons and propellers, all resting on sand and thick with coral. Look closely at the gaps, because that's where the small stuff hides." },
+        { "question": "Is it a real museum?", "answer": "No, it's an artificial reef with a good name. There's nothing to walk around on land." }
+      ]
+    }
+  }
+}

@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { getHome } from "@/lib/api/home";
+import { getCourses } from "@/lib/api/courses";
+import { getDiveSites } from "@/lib/api/dive-sites";
+import type { Course } from "@/lib/types";
+import { fromPrice, money } from "@/lib/money";
 import { getGalleryImages } from "@/lib/api/gallery";
 import type { FAQPage, TouristAttraction, WithContext } from "schema-dts";
 import { safeJsonLd } from "@/lib/jsonld";
@@ -17,33 +21,39 @@ import GallerySection from "@/components/home/GallerySection";
 import ContactCtaSection from "@/components/home/ContactCtaSection";
 import Waterline from "@/components/illustrations/Waterline";
 
-export const metadata: Metadata = {
-  title: "Scuba Diving Trincomalee | PADI Courses & Dive Experiences | Diving Club",
-  description:
-    "Scuba diving in Trincomalee with a PADI-certified team. Open Water from $395, try diving from $65. Small groups, all equipment included.",
-  alternates: { canonical: "https://divingclub.lk" },
-  openGraph: {
-    title: "Scuba Diving Trincomalee | PADI Courses & Dive Experiences | Diving Club",
-    description:
-      "Scuba diving in Trincomalee with a PADI-certified team. Open Water from $395, try diving from $65. Small groups, all equipment included.",
-    url: "https://divingclub.lk",
-    images: [
-      {
-        url: "/images/og-home.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Coral reefs and crystal-clear water in Trincomalee, Sri Lanka",
-      },
-    ],
-  },
-};
+const HOME_TITLE = "Scuba Diving Trincomalee | PADI Courses & Dive Experiences | Diving Club";
+
+export async function generateMetadata(): Promise<Metadata> {
+  // Layout already makes this call; Next's Data Cache dedupes it.
+  const courses = await getCourses().catch(() => []);
+  const from = (slug: string) => fromPrice(courses.find((c) => c.slug === slug));
+  const description = `Scuba diving in Trincomalee with a PADI-certified team. Open Water${from("open-water-diver")}, try diving${from("discover-scuba-diving")}. Small groups, all equipment included.`;
+  return {
+    title: HOME_TITLE,
+    description,
+    alternates: { canonical: "https://divingclub.lk" },
+    openGraph: {
+      title: HOME_TITLE,
+      description,
+      url: "https://divingclub.lk",
+      images: [
+        {
+          url: "/images/og-home.jpg",
+          width: 1200,
+          height: 630,
+          alt: "Coral reefs and crystal-clear water in Trincomalee, Sri Lanka",
+        },
+      ],
+    },
+  };
+}
 
 const touristAttractionJsonLd: WithContext<TouristAttraction> = {
   "@context": "https://schema.org",
   "@type": "TouristAttraction",
-  name: "Trincomalee Dive Sites: Coral Garden, Powder Blue Bay, Wreck of the Hermes",
+  name: "Trincomalee Dive Sites: Swami Rock, Coral Garden, Klathipa Deep",
   description:
-    "World-class scuba diving sites in Trincomalee, Sri Lanka including coral reefs, drop-offs, and WWII wrecks.",
+    "Scuba diving sites in Trincomalee, Sri Lanka, including coral reefs, drop-offs, and the statues below Koneswaram temple.",
   touristType: ["Scuba Divers", "Snorkelers", "Marine Life Enthusiasts"],
   geo: {
     "@type": "GeoCoordinates",
@@ -54,7 +64,7 @@ const touristAttractionJsonLd: WithContext<TouristAttraction> = {
   availableLanguage: ["English"],
 };
 
-const faqJsonLd: WithContext<FAQPage> = {
+const buildFaqJsonLd = (openWater?: Course): WithContext<FAQPage> => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: [
@@ -63,7 +73,7 @@ const faqJsonLd: WithContext<FAQPage> = {
       name: "Do I need experience to go scuba diving in Trincomalee?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No experience is needed for our Try Diving or Discover Scuba experiences. A PADI-certified instructor is with you throughout your first underwater dive.",
+        text: "No. You can start with Discover Scuba Diving, which needs no experience. A PADI-certified instructor is with you throughout your first underwater dive.",
       },
     },
     {
@@ -71,7 +81,7 @@ const faqJsonLd: WithContext<FAQPage> = {
       name: "How much does a PADI Open Water course cost in Sri Lanka?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Our PADI Open Water Diver course in Trincomalee costs $395 USD, including all equipment, pool sessions, four open-water dives, and your certification card.",
+        text: `Our PADI Open Water Diver course in Trincomalee ${openWater ? `costs ${money(openWater.price, openWater.currency)}, including` : "includes"} all equipment, confined-water sessions, four open-water dives, and your certification card.`,
       },
     },
     {
@@ -79,15 +89,17 @@ const faqJsonLd: WithContext<FAQPage> = {
       name: "What is the best time to see blue whales in Trincomalee?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Blue whales are most reliably spotted from January to April when they migrate through the waters off Trincomalee's north coast.",
+        text: "Our whale watching trips run from March to June. March and April are usually the best months for blue whales off Trincomalee.",
       },
     },
   ],
-};
+});
 
 export default async function HomePage() {
-  const [home, galleryImages, allPromotions] = await Promise.all([
+  const [home, courses, diveSites, galleryImages, allPromotions] = await Promise.all([
     getHome(),
+    getCourses().catch(() => []),
+    getDiveSites().catch(() => []),
     getGalleryImages().catch(() => []),
     getActivePromotions().catch(() => []),
   ]);
@@ -111,11 +123,11 @@ export default async function HomePage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(buildFaqJsonLd(courses.find((c) => c.slug === "open-water-diver"))) }}
       />
       <HeroSection />
       <PromoSection promotions={promotions} serverNow={serverNow} />
-      <StatsSection />
+      <StatsSection diveSites={diveSites.length} courses={courses.length} />
       <FeaturedExperiencesSection experiences={featuredExperiences} promotions={promotions} />
       <Waterline from="surface" to="shallow" />
       <FeaturedCoursesSection courses={featuredCourses} promotions={promotions} />

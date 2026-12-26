@@ -3,7 +3,7 @@ import Link from "next/link";
 import LegalDoc from "@/components/legal/LegalDoc";
 
 export const metadata: Metadata = {
-  title: "Refund & Cancellation Policy | Diving Club Trincomalee",
+  title: "Refund & Cancellation Policy",
   description:
     "Cancel 48 hours or more before your dive and we refund your advance in full. Read how cancellations, late arrivals and weather days work at Diving Club Trincomalee.",
   alternates: { canonical: "https://divingclub.lk/refund-policy" },

@@ -3,7 +3,7 @@ import Link from "next/link";
 import LegalDoc from "@/components/legal/LegalDoc";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Diving Club Trincomalee, Sri Lanka",
+  title: "Terms & Conditions",
   description:
     "The plain-English terms for booking dives, courses and boat trips with Diving Club in Trincomalee — payment, arrival times, safety rules and cancellations.",
   alternates: { canonical: "https://divingclub.lk/terms" },

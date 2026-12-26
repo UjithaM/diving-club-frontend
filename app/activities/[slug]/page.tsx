@@ -8,7 +8,7 @@ import { ScopedPromo } from "@/components/home/PromoSection";
 import DetailHero, { type Tone } from "@/components/ui/DetailHero";
 import TickDot from "@/components/ui/TickDot";
 import RelatedGrid from "@/components/ui/RelatedGrid";
-import { activityFaqs } from "@/lib/data/activity-faqs";
+import { seoFor } from "@/lib/seo";
 import type { TouristAttraction, FAQPage, WithContext } from "schema-dts";
 import { safeJsonLd } from "@/lib/jsonld";
 
@@ -19,27 +19,6 @@ export async function generateStaticParams() {
   return experiences.map((e) => ({ slug: e.slug }));
 }
 
-const activityTitles: Record<string, string> = {
-  "try-diving": "Try Scuba Diving Trincomalee | No Experience Needed | Diving Club",
-  "fun-diving-2": "Fun Diving Trincomalee | 2-Dive Package | Diving Club",
-  "fun-diving-4": "Fun Diving Trincomalee | 4-Dive Package | Diving Club",
-  "whale-watching": "Whale Watching Trincomalee | Blue Whales & Dolphins | Diving Club",
-  "snorkeling-tour": "Snorkeling Tour Trincomalee | Coral Reefs & Marine Life | Diving Club",
-};
-
-const activityDescriptions: Record<string, string> = {
-  "try-diving": "Try diving in Trincomalee — no certification needed. Breathe underwater on a coral reef with an instructor beside you the whole time. From $65.",
-  "whale-watching": "Whale watching in Trincomalee. Blue whales, spinner dolphins, and one of Asia's best migration routes. 3-hour boat trips from $55.",
-};
-
-const activityH1s: Record<string, string> = {
-  "try-diving": "Try Scuba Diving in Trincomalee",
-  "whale-watching": "Whale Watching in Trincomalee",
-  "fun-diving-2": "Fun Diving in Trincomalee",
-  "fun-diving-4": "Fun Diving in Trincomalee",
-  "snorkeling-tour": "Snorkeling in Trincomalee",
-};
-
 export async function generateMetadata({
   params,
 }: {
@@ -49,11 +28,10 @@ export async function generateMetadata({
   const experience = await getExperienceBySlug(slug);
   if (!experience) return {};
 
-  const title = activityTitles[slug] ?? `${experience.name} in Trincomalee | Diving Club`;
-  const description = activityDescriptions[slug] ?? experience.description.slice(0, 150).trimEnd();
+  const { title, description } = seoFor("activities", experience);
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `https://divingclub.lk/activities/${experience.slug}` },
     openGraph: {
@@ -100,7 +78,7 @@ export default async function ActivityDetailPage({
   if (!experience) notFound();
 
   const meta = typeMeta[experience.type] ?? defaultTypeMeta;
-  const pageFaqs = activityFaqs[experience.slug] ?? [];
+  const { h1, faqs: pageFaqs } = seoFor("activities", experience);
 
   // Related activities (up to 3, exclude self)
   const allExperiences = await getExperiences();
@@ -168,7 +146,7 @@ export default async function ActivityDetailPage({
       <DetailHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Activities", href: "/activities" }, { label: experience.name }]}
         badge={{ label: meta.label, tone: meta.accent }}
-        title={activityH1s[experience.slug] ?? `${experience.name} in Trincomalee`}
+        title={h1}
         chips={[
           experience.duration,
           `Age ${experience.minAge}+`,

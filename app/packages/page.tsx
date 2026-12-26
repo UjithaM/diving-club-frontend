@@ -11,7 +11,7 @@ import type { TravelPackage } from "@/lib/types";
 import { money } from "@/lib/money";
 
 const URL = "https://divingclub.lk/packages";
-const title = "Diving & Activity Packages in Trincomalee | Diving Club";
+const title = "Diving & Activity Packages in Trincomalee";
 const description =
   "Bundle diving, snorkeling and whale watching in Trincomalee and pay less than booking each one. Fixed-price packages with gear, guides and boat trips included.";
 

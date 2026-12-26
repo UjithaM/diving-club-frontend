@@ -6,6 +6,10 @@ import type { Article, FAQPage, WithContext } from "schema-dts";
 import PageHero from "@/components/ui/PageHero";
 import CtaBand, { BandLink, WhatsAppButton } from "@/components/ui/CtaBand";
 import { toneClass, type Tone } from "@/components/ui/DetailHero";
+import RelatedGrid from "@/components/ui/RelatedGrid";
+import { getCourses } from "@/lib/api/courses";
+import { getExperiences } from "@/lib/api/experiences";
+import { getDiveSites } from "@/lib/api/dive-sites";
 import { safeJsonLd } from "@/lib/jsonld";
 
 export async function generateStaticParams() {
@@ -24,7 +28,8 @@ export async function generateMetadata({
   const description = post.excerpt.slice(0, 155).trimEnd();
 
   return {
-    title: post.title,
+    // The layout adds " | Diving Club"; a long title is better off without it.
+    title: post.title.length > 46 ? { absolute: post.title } : post.title,
     description,
     alternates: { canonical: `https://divingclub.lk/blog/${post.slug}` },
     openGraph: {
@@ -37,6 +42,13 @@ export async function generateMetadata({
       authors: [post.author],
     },
   };
+}
+
+/** Post bodies are our own text, so this only has to cover what they use: bold and internal links. */
+function inline(text: string): string {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[(.+?)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
 }
 
 const categoryLabels: Record<string, string> = {
@@ -65,6 +77,24 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
   if (!post) notFound();
+
+  const [courses, experiences, diveSites] = await Promise.all([
+    getCourses().catch(() => []),
+    getExperiences().catch(() => []),
+    getDiveSites().catch(() => []),
+  ]);
+  // Only what the admin has live, so a retired trip drops out here on its own.
+  const pick = <T extends { slug: string; name: string; description: string }>(
+    items: T[], slugs: string[], path: string, badge: string, badgeTone: Tone,
+  ) =>
+    slugs.flatMap((s) => items.find((i) => i.slug === s) ?? []).map((i) => ({
+      slug: i.slug, name: i.name, description: i.description.slice(0, 120), badge, badgeTone, href: `${path}/${i.slug}`,
+    }));
+  const bookable = [
+    ...pick(experiences, post.relatedActivities, "/activities", "Activity", "coral"),
+    ...pick(courses, post.relatedCourses, "/courses", "PADI course", "sunrise"),
+    ...pick(diveSites, post.relatedDiveSites, "/dive-sites", "Dive site", "shallow"),
+  ].slice(0, 6);
 
   const tone = categoryTones[post.category] ?? "shallow";
   const allPosts = getBlogPosts();
@@ -157,19 +187,22 @@ export default async function BlogPostPage({
         <div className="max-w-[68ch] mx-auto">
           <article>
             {post.body.map((paragraph, i) => {
-              const rendered = paragraph.replace(
-                /\*\*(.+?)\*\*/g,
-                "<strong>$1</strong>"
-              );
+              if (paragraph.startsWith("## ")) {
+                return (
+                  <h2 key={i} className="mt-12 mb-4 text-[1.5rem] lg:text-[1.875rem] leading-[1.1] tracking-[-0.02em] font-extrabold">
+                    {paragraph.slice(3)}
+                  </h2>
+                );
+              }
               return (
                 <p
                   key={i}
-                  className={`text-charcoal-sea/85 leading-[1.8] mb-6 text-[1.0625rem] lg:text-lg [&_strong]:text-charcoal-sea ${
+                  className={`text-charcoal-sea/85 leading-[1.8] mb-6 text-[1.0625rem] lg:text-lg [&_strong]:text-charcoal-sea [&_a]:font-semibold [&_a]:text-coral-deep [&_a]:underline [&_a]:underline-offset-4 ${
                     i === 0
                       ? "first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-display first-letter:text-[4.25rem] first-letter:leading-[0.8] first-letter:font-extrabold first-letter:text-shallow-water"
                       : ""
                   }`}
-                  dangerouslySetInnerHTML={{ __html: rendered }}
+                  dangerouslySetInnerHTML={{ __html: inline(paragraph) }}
                 />
               );
             })}
@@ -198,6 +231,8 @@ export default async function BlogPostPage({
           </div>
         </section>
       )}
+
+      <RelatedGrid items={bookable} heading="Do it with us" />
 
       {/* Related posts */}
       {relatedBySlug.length > 0 && (
@@ -233,7 +268,7 @@ export default async function BlogPostPage({
       <CtaBand
         notes="Ready to dive?"
         title={<>Come and see it for yourself</>}
-        body={<p>We&apos;re at Sandy Cove, Trincomalee, from May to October. WhatsApp us or send a message and we&apos;ll sort the rest.</p>}
+        body={<p>We&apos;re at Sandy Cove, Trincomalee. WhatsApp us or send a message and we&apos;ll sort the rest.</p>}
       >
         <WhatsAppButton>0743 945 010</WhatsAppButton>
         <BandLink href="/blog">← Back to blog</BandLink>

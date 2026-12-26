@@ -11,7 +11,7 @@ import CtaBand, { BandLink } from "@/components/ui/CtaBand";
 import Button from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Gallery | Diving Club",
+  title: "Trincomalee Diving Photos & Gallery",
   description:
     "Photos from our dive sites, courses, and activities in Trincomalee, Sri Lanka. Swami Rock, Pigeon Island, whale watching, Open Water training, and more.",
   alternates: { canonical: "https://divingclub.lk/gallery" },

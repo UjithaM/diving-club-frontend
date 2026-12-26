@@ -9,7 +9,7 @@ import { ScopedPromo } from "@/components/home/PromoSection";
 import DetailHero, { type Tone } from "@/components/ui/DetailHero";
 import TickDot from "@/components/ui/TickDot";
 import RelatedGrid from "@/components/ui/RelatedGrid";
-import { courseFaqs } from "@/lib/data/course-faqs";
+import { isoDuration, seoFor } from "@/lib/seo";
 import type { Course as SchemaCourse, FAQPage, WithContext } from "schema-dts";
 import { safeJsonLd } from "@/lib/jsonld";
 
@@ -20,33 +20,6 @@ export async function generateStaticParams() {
   return courses.map((c) => ({ slug: c.slug }));
 }
 
-const courseTitles: Record<string, string> = {
-  "discover-scuba-diving": "Discover Scuba Diving Trincomalee | Try Diving from $75 | Diving Club",
-  "open-water-diver": "PADI Open Water Course Trincomalee | Certification from $395 | Diving Club",
-  "advanced-open-water": "PADI Advanced Open Water Trincomalee | Dive to 30m | Diving Club",
-  "rescue-diver": "PADI Rescue Diver Course Trincomalee | Diving Club",
-  "divemaster": "PADI Divemaster Trincomalee, Sri Lanka | Diving Club",
-  "deep-diving": "Deep Diving Specialty Course Trincomalee | Diving Club",
-  "underwater-photography": "Underwater Photography Course Trincomalee | Diving Club",
-};
-
-const courseDescriptions: Record<string, string> = {
-  "discover-scuba-diving": "Try scuba diving in Trincomalee with no experience needed. Our Discover Scuba course gets you underwater on coral reefs in one day. From $75.",
-  "open-water-diver": "Get PADI Open Water certified in Trincomalee, Sri Lanka. 4 days, real reef dives, worldwide certification. From $395. Small groups, all gear included.",
-  "advanced-open-water": "Take your PADI Advanced Open Water course in Trincomalee. Dive to 30m, explore WWII wrecks and outer reef walls. From $295. Book today.",
-  "divemaster": "Train as a PADI Divemaster in Trincomalee, Sri Lanka. Intern with our team on 12 dive sites including WWII wrecks and protected reefs.",
-};
-
-const courseH1s: Record<string, string> = {
-  "open-water-diver": "PADI Open Water Diver Course in Trincomalee",
-  "advanced-open-water": "PADI Advanced Open Water Course in Trincomalee",
-  "discover-scuba-diving": "Discover Scuba Diving in Trincomalee",
-  "rescue-diver": "PADI Rescue Diver Course in Trincomalee",
-  "divemaster": "PADI Divemaster in Trincomalee",
-  "deep-diving": "Deep Diving Specialty Course in Trincomalee",
-  "underwater-photography": "Underwater Photography Course in Trincomalee",
-};
-
 export async function generateMetadata({
   params,
 }: {
@@ -56,11 +29,10 @@ export async function generateMetadata({
   const course = await getCourseBySlug(slug);
   if (!course) return {};
 
-  const title = courseTitles[slug] ?? `${course.name} in Trincomalee | Diving Club`;
-  const description = courseDescriptions[slug] ?? course.description.slice(0, 150).trimEnd();
+  const { title, description } = seoFor("courses", course);
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `https://divingclub.lk/courses/${course.slug}` },
     openGraph: {
@@ -102,7 +74,7 @@ export default async function CourseDetailPage({
   if (!course) notFound();
 
   const meta = levelMeta[course.level];
-  const pageFaqs = courseFaqs[course.slug] ?? [];
+  const { h1, faqs: pageFaqs } = seoFor("courses", course);
 
   // Related courses: same level first (exclude self), up to 3
   const allCourses = await getCourses();
@@ -149,12 +121,7 @@ export default async function CourseDetailPage({
           addressCountry: "LK",
         },
       },
-      courseSchedule: {
-        "@type": "Schedule",
-        startDate: "2026-05-01",
-        endDate: "2026-10-31",
-        repeatFrequency: "P1W",
-      },
+      courseWorkload: isoDuration(course.duration),
     },
     offers: {
       "@type": "Offer",
@@ -162,7 +129,6 @@ export default async function CourseDetailPage({
       priceCurrency: course.currency,
       availability: "https://schema.org/InStock",
       url: `https://divingclub.lk/courses/${course.slug}`,
-      validFrom: "2026-05-01",
     },
   };
 
@@ -194,7 +160,7 @@ export default async function CourseDetailPage({
       <DetailHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Courses", href: "/courses" }, { label: course.name }]}
         badge={{ label: meta.label, tone: meta.accent }}
-        title={courseH1s[course.slug] ?? `${course.name} in Trincomalee`}
+        title={h1}
         chips={[
           course.duration,
           ...(course.maxDepth !== "N/A" ? [`to ${course.maxDepth}`] : []),

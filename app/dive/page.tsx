@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import AdLandingPage from "@/components/ads/AdLandingPage";
 import { getCourseBySlug } from "@/lib/api/courses";
-import { money } from "@/lib/money";
+import { fromPrice } from "@/lib/money";
 
 const COURSE_SLUG = "discover-scuba-diving";
-
-/** " from $40", or "" if the API is down — never a hardcoded price. */
-const fromPrice = (course?: { price: number; currency: string }) => (course ? ` from ${money(course.price, course.currency)}` : "");
 
 export async function generateMetadata(): Promise<Metadata> {
   const course = await getCourseBySlug(COURSE_SLUG);
@@ -88,7 +85,7 @@ export default async function DivePage() {
         {
           question: "Which dive site will we go to?",
           answer:
-            "We've been diving this bay since 2010 and we run 12 sites around it. We'll pick the one that suits your level and the conditions that morning, not the one on a poster.",
+            "We've been diving this bay since 2010. We'll pick the one that suits your level and the conditions that morning, not the one on a poster.",
         },
         {
           question: "When is the diving season?",

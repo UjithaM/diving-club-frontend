@@ -1,25 +1,22 @@
 import type { Metadata } from "next";
 import AdLandingPage from "@/components/ads/AdLandingPage";
 import { getExperienceBySlug } from "@/lib/api/experiences";
-import { money } from "@/lib/money";
+import { fromPrice } from "@/lib/money";
 
 /**
- * The `fun-dive` ACTIVITY ($40), not the `fun-dives` course — only activities carry
+ * The `fun-dive` ACTIVITY, not the `fun-dives` course — only activities carry
  * `maxQuantity`, and this page's whole pitch is "pick how many dives". Without it
  * `fixedItem` is undefined and AdBookingForm falls back to an empty dropdown, so the
  * "Fun Dives" ad group stays PAUSED until the activity is live.
  */
 const ACTIVITY_SLUG = "fun-dive";
 
-/** " from $40", or "" if the API is down — never a hardcoded price. */
-const fromPrice = (course?: { price: number; currency: string }) => (course ? ` from ${money(course.price, course.currency)}` : "");
-
 export async function generateMetadata(): Promise<Metadata> {
   const course = await getExperienceBySlug(ACTIVITY_SLUG);
   return {
     // No "| Diving Club" — the root layout's title.template already appends it.
     title: `Fun Dives in Trincomalee${fromPrice(course)}`,
-    description: `Guided fun dives in Trincomalee${fromPrice(course)} for certified divers. Reefs, coral gardens and WWII wrecks, small groups, all gear included. Book in a minute.`,
+    description: `Guided fun dives in Trincomalee${fromPrice(course)} for certified divers. Coral gardens, reef walls and Swami Rock, small groups, all gear included. Book in a minute.`,
     robots: { index: false, follow: false },
   };
 }
@@ -43,13 +40,13 @@ export default async function FunDivesPage() {
       // boat, not the sport. /dive handles first-timers. The price moved out of the heading
       // and into its own hero line.
       heading="Fun dives in Trincomalee"
-      subheading="Twelve sites around the bay — coral gardens, Swami Rock, and the WWII wrecks. Bring your card, we'll handle the rest. Turtles on nearly every dive."
+      subheading="Coral gardens, reef walls, and the statues below the temple at Swami Rock. Bring your card, we'll handle the rest. Turtles on nearly every dive."
       // A certified diver hesitates over different things than a first-timer: whether their
       // card counts, whether a long layoff matters, and what they have to carry.
       objections={[
         {
           title: "What certification do I need?",
-          body: "PADI Open Water or any equivalent from SSI, NAUI, CMAS, BSAC and so on. Bring the card or have it on the app. Open Water gets you to 18 metres, Advanced opens up the deeper wrecks and the outer walls.",
+          body: "PADI Open Water or any equivalent from SSI, NAUI, CMAS, BSAC and so on. Bring the card or have it on the app. Open Water gets you to 18 metres, Advanced opens up the deeper walls like Klathipa.",
         },
         {
           title: "I haven't dived in a few years. Is that a problem?",
@@ -80,17 +77,12 @@ export default async function FunDivesPage() {
         {
           question: "Which sites will we dive?",
           answer:
-            "Shallow coral gardens at 8 metres through to the SS British Sergeant at 18 to 24. We pick the site for your level and what the sea is doing that morning, not what's on a poster. Four divers to one guide, maximum — you're diving with someone who knows every reef in the bay.",
-        },
-        {
-          question: "Are the wrecks worth it?",
-          answer:
-            "Trincomalee bay holds genuine WWII history. Irarakandy sits at 6 to 10 metres and suits any certified diver. The British Sergeant at 18 to 24 is the one people come back for.",
+            "From shallow coral gardens at 6 to 12 metres, through Swami Rock at 8 to 22, to Klathipa Deep at 28 to 40 for Advanced divers. We pick the site for your level and what the sea is doing that morning, not what's on a poster. Four divers to one guide, maximum — you're diving with someone who knows every reef in the bay.",
         },
         {
           question: "Can I dive the HMS Hermes?",
           answer:
-            "Not on a recreational fun dive. She lies at 45 to 53 metres, which is technical diving territory and beyond recreational limits. The SS British Sergeant at 18 to 24 metres and Irarakandy at 6 to 10 are both properly good wrecks and open to certified divers.",
+            "Not with us. She lies off Batticaloa, well down the coast from Trincomalee, at more than 50 metres, which is technical diving territory. We dive the reefs and walls around Trincomalee.",
         },
         {
           question: "When is the diving season?",

@@ -35,14 +35,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const pkg = await getPackageBySlug(slug);
   if (!pkg) return {};
 
-  const title = pkg.metaTitle || `${pkg.name} Package in Trincomalee | Diving Club`;
+  // "Certified Diver Package" already says it; don't add the word twice.
+  const title = pkg.metaTitle || `${pkg.name}${/package$/i.test(pkg.name) ? "" : " Package"} in Trincomalee`;
   const description = pkg.metaDescription || snippet(pkg.description);
   const url = `${SITE}/packages/${pkg.slug}`;
   const image = pkg.image ?? "/images/og-home.jpg";
   const alt = `${pkg.name}: diving and activity package in Trincomalee, Sri Lanka`;
 
   return {
-    title,
+    // An admin-written title is final; the fallback gets the layout's "| Diving Club" if it fits.
+    title: pkg.metaTitle || title.length > 46 ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     robots: { index: true, follow: true },

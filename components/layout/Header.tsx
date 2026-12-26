@@ -160,7 +160,7 @@ export default function Header({ courseItems, experienceItems, diveSiteItems }: 
 
   const sections = [
     { key: "courses", label: "Courses", all: "View All Courses →", href: "/courses", items: courseItems },
-    { key: "dive-sites", label: "Dive Sites", all: "All 12 Dive Sites →", href: "/dive-sites", items: diveSiteItems },
+    { key: "dive-sites", label: "Dive Sites", all: "All Dive Sites →", href: "/dive-sites", items: diveSiteItems },
     { key: "activities", label: "Activities", all: "View All Activities →", href: "/activities", items: experienceItems },
   ];
 

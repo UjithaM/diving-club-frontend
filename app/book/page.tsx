@@ -16,7 +16,7 @@ export async function generateMetadata({
   const { type, item, discount } = await searchParams;
 
   return {
-    title: "Book a Dive | Diving Club",
+    title: "Book a Dive in Trincomalee",
     description:
       "Book a PADI course or water activity in Trincomalee with Diving Club. Reserve your spot online and pay securely via PayPal or bank transfer.",
     alternates: { canonical: "https://divingclub.lk/book" },

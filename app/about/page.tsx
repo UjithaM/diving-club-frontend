@@ -11,7 +11,7 @@ import type { AboutPage, Person, WithContext } from "schema-dts";
 import { safeJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "About Diving Club | PADI Dive Centre, Trincomalee",
+  title: { absolute: "About Diving Club | PADI Dive Centre, Trincomalee" },
   description:
     "Meet J Rockshan, Sri Lanka's youngest PADI instructor, and the story behind Diving Club. 1,000+ certified divers, 15+ years on Trincomalee's reefs.",
   alternates: { canonical: "https://divingclub.lk/about" },
@@ -209,7 +209,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   He set up at Sandy Cove because the diving here is genuinely special: coral
-                  gardens, WWII wrecks, whale sharks passing through in season. And he wanted to
+                  gardens, reef walls, whale sharks passing through in season. And he wanted to
                   share all of it properly, with small groups and real attention.
                 </p>
               </div>

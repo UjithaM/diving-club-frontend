@@ -29,11 +29,11 @@ export const photos = {
   group: { src: group, alt: "Three scuba divers waving underwater on a dive in Trincomalee, Sri Lanka" },
   instructor: { src: instructor, alt: "J Rockshan with two newly certified Open Water students on the beach in Trincomalee, Sri Lanka" },
   jetSki: { src: jetSki, alt: "Two riders on a jet ski off the beach in Trincomalee" },
-  wreckDiver: { src: wreckDiver, alt: "Scuba diver framed in a shipwreck doorway off Trincomalee" },
+  wreckDiver: { src: wreckDiver, alt: "Scuba diver framed in a shipwreck doorway" },
   okSignal: { src: okSignal, alt: "Scuba diver kneeling on the sand giving the OK signal underwater in Trincomalee" },
   diver: { src: diver, alt: "Scuba diver hovering over the sand in Trincomalee, Sri Lanka" },
   reef: { src: reef, alt: "Moray eel and tropical fish on a Trincomalee reef" },
-  wreckPair: { src: wreckPair, alt: "Two divers on a shipwreck in the green water off Trincomalee" },
+  wreckPair: { src: wreckPair, alt: "Two divers on a shipwreck in green water" },
   jetSkiPair: { src: jetSkiPair, alt: "Jet ski ride on the ocean off Trincomalee" },
 } satisfies Record<string, Photo>;
 

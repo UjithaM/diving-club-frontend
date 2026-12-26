@@ -3,25 +3,30 @@ import { getExperiences } from "@/lib/api/experiences";
 import ActivitiesGrid from "@/components/activities/ActivitiesGrid";
 import type { ItemList, WithContext } from "schema-dts";
 import { safeJsonLd } from "@/lib/jsonld";
+import { fromPrice, money } from "@/lib/money";
 
 import PageHero from "@/components/ui/PageHero";
 import Waterline from "@/components/illustrations/Waterline";
 import CtaBand, { BandLink, WhatsAppButton } from "@/components/ui/CtaBand";
-export const metadata: Metadata = {
-  title: "Water Activities in Trincomalee: Try Diving, Fun Diving, Snorkeling & Whale Watching",
-  description:
-    "Five ocean activities in Trincomalee, Sri Lanka. No experience needed for most. Try diving from $65, snorkeling from $35, whale watching from $55. All equipment included, small groups.",
-  alternates: { canonical: "https://divingclub.lk/activities" },
-  openGraph: {
-    title: "Water Activities in Trincomalee, Sri Lanka | Diving Club",
-    description:
-      "Try diving, fun diving, snorkeling, and whale watching in Trincomalee. No experience needed for most activities. Small groups, all gear included.",
-    url: "https://divingclub.lk/activities",
-  },
-};
+
+export async function generateMetadata(): Promise<Metadata> {
+  // Same call as the page — Next's Data Cache dedupes it to one request.
+  const experiences = await getExperiences().catch(() => []);
+  const from = (slug: string) => fromPrice(experiences.find((e) => e.slug === slug));
+  const title = "Water Activities in Trincomalee";
+  const description = `Water activities in Trincomalee: snorkeling${from("snorkeling-tour")}, whale watching${from("whale-watching")}, fun dives${from("fun-dive")} and jet skiing. Small groups, all equipment included.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: "https://divingclub.lk/activities" },
+    openGraph: { title, description, url: "https://divingclub.lk/activities" },
+  };
+}
 
 export default async function ActivitiesPage() {
   const experiences = await getExperiences();
+  // ponytail: compares raw numbers, so it assumes every activity is in one currency (they are).
+  const cheapest = [...experiences].sort((a, b) => a.price - b.price)[0];
 
   const itemListJsonLd: WithContext<ItemList> = {
     "@context": "https://schema.org",
@@ -59,8 +64,8 @@ export default async function ActivitiesPage() {
         title={<>Water Activities in Trincomalee</>}
         lead={<>Whether you&apos;ve never seen a tank before or you&apos;re logging your hundredth dive, there&apos;s something in Trincomalee&apos;s waters waiting for you.</>}
         stats={[
-          { value: "5", label: "Activities" },
-          { value: "From $35", label: "Starting price" },
+          { value: String(experiences.length), label: "Activities" },
+          ...(cheapest ? [{ value: `From ${money(cheapest.price, cheapest.currency)}`, label: "Starting price" }] : []),
           { value: "All ages", label: "From age 4+" },
           { value: "Small groups", label: "Personal attention" },
         ]}
